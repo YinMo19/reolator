@@ -4,26 +4,23 @@ use std::time::Duration;
 
 use anyhow::Result;
 use eframe::{App, NativeOptions, egui};
-use egui::{Color32, FontFamily, FontId, RichText};
+use egui::{Color32, FontFamily, FontId, Pos2, RichText};
 use tokio::runtime::Builder;
 use uni_ocr::{Language, OcrEngine, OcrOptions, OcrProvider};
 use xcap::Monitor;
 
-// ================= Main Application =================
 #[derive(Default)]
 struct MyApp {
     ocr_text: String,
     is_running: bool,
     is_selecting: bool,
-    selection_start: Option<egui::Pos2>,
-    selection_end: Option<egui::Pos2>,
+    selection_start: Option<Pos2>,
+    selection_end: Option<Pos2>,
     stop_tx: Option<mpsc::Sender<()>>,
     ocr_result_rx: Option<mpsc::Receiver<String>>,
     // Store the selected region
     capture_rect: Option<egui::Rect>,
-
-    is_subtitle_mode: bool,
-    subtitle_position: egui::Pos2,
+    subtitle_position: Pos2,
 }
 
 impl App for MyApp {
@@ -144,8 +141,6 @@ impl MyApp {
                 }
             },
         );
-
-        self.is_subtitle_mode = true;
 
         Ok(())
     }
@@ -274,7 +269,6 @@ impl MyApp {
     }
 }
 
-// ================= main =================
 fn main() -> Result<(), eframe::Error> {
     let options = NativeOptions {
         viewport: egui::ViewportBuilder::default()
